@@ -139,3 +139,17 @@ else:
 print("discount:",dis)
 bill = tot - dis
 print("final bill:",bill)
+
+9.s=int(input())
+l=list(map(int,input().split()))
+
+o = []
+e = []
+for i in l:
+  if i % 2 == 0:
+    e.append(i)
+
+  else:
+     o.append(i)
+print("Even:",*e)
+print("Odd:",*o)

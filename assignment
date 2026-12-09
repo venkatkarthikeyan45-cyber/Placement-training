@@ -1,0 +1,141 @@
+1.l , r = map(int,input().split())
+
+c1=0
+c2=0
+
+tot=0
+first=1
+print("numbers: ",end="")
+for i in range(l,r+1):
+    if i % 15 == 0:
+        if first == 0: 
+            print(end=" ")
+        print(i,end=" ")
+        first=1
+        tot = tot + i
+    elif i % 3 == 0:
+        c1=c1+1
+    elif i % 5 == 0:
+        c2 = c2 + 1
+
+print()
+print("count divisble 3:",c1)
+print("count divisble 5:",c2)
+print("sum divisble 3 and 5:",tot)
+
+
+2.n= int(input())
+while n > 9:
+    s=0
+    while n >0:
+        s +=n % 10
+        n //= 10
+    n = s
+if n == 1:
+    print("magic number")
+else:
+    print("not a magic number")
+
+
+
+3.n = input()
+ans = -1
+for i in range (9,-1,-1):
+    if n.count(str(i))> 1:
+        ans = i
+        break
+print(ans)
+
+4.n, k = int(input())
+
+num = n + 1
+while True:
+    count = 0
+    for i in range(1,num+1):
+        if num % i == 0:
+            count = count + 1
+    if count == k:
+        print(num)
+        break
+    num = num +1
+
+
+
+5.n = input()
+
+if len(n) == 4:
+    a=int(n[0])
+    b=int(n[1])
+    c=int(n[2])
+    d=int(n[3])
+
+    e=0
+    o=0
+    for i in n:
+        if int(i) % 2 == 0:
+            e=e+1
+        else:
+            o=o+1
+
+    if (len(set(n)) !=1 and e >0 and o > 0 and a+b != c+d ):
+        print("secure pin")
+    else:
+        print("weak pin")
+else:
+    print("weak pin")
+
+6.n= input()
+
+tot=0
+evn=0
+
+for i in n:
+    d=int(i)
+    tot=tot+d
+
+    if d % 2 == 0:
+        evn=evn+1
+
+if (len(n) == 6 and tot % 3 == 0 and n[0] != n[-1] and evn >= 2):
+    print("valid ID")
+else:
+    print("invalid ID")
+
+7.s = input()
+u=0
+l=0
+d=0
+ss=0
+
+for i in s:
+    if i.isupper():
+        u=u+1
+    elif i.islower():
+        l=l+1
+    elif i.isdigit():
+        d=d+1
+    elif i in "@#$!":
+        ss=ss+1
+if (len(s) >= 8 and u > 0 and l > 0 and d > 0 and ss > 0):
+    print("strong pass")
+else:
+    print("weak pass")
+
+8.tot=0
+count=0
+while True:
+    item = input()
+    if item == "Exit" or item == "exit":
+        break
+    count=count+1
+    cost=int(input())
+    tot = tot + cost
+print("no of items:",count)
+print("total bill:",tot)
+if tot > 500:
+    dis = tot * 0.1
+else:
+    dis=0
+print("discount:",dis)
+bill = tot - dis
+print("final bill:",bill)
